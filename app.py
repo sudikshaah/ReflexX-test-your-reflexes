@@ -1,27 +1,29 @@
-import sqlite3
 import os
 from flask import Flask, render_template, request, jsonify
+from flask_sqlalchemy import SQLAlchemy
+from datetime import datetime
+
+# Absolute basedir for reliable local and Render deployments
+basedir = os.path.abspath(os.path.dirname(__file__))
 
 app = Flask(__name__)
-DB_FILE = 'game.db'
 
-def init_db():
-    """Auto-initialize the database with a scores table."""
-    conn = sqlite3.connect(DB_FILE)
-    c = conn.cursor()
-    c.execute('''
-        CREATE TABLE IF NOT EXISTS scores (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            time_ms INTEGER NOT NULL,
-            timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
-        )
-    ''')
-    conn.commit()
-    conn.close()
+# Absolute Path ensures the database doesn't break on a remote server
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'reaction.db')
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-# Auto-initialize on startup
-init_db()
+db = SQLAlchemy(app)
+
+class Score(db.Model):
+    __tablename__ = 'scores'
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    name = db.Column(db.String(50), nullable=False)
+    time_ms = db.Column(db.Integer, nullable=False)
+    timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+
+# Auto-initialize DB on startup
+with app.app_context():
+    db.create_all()
 
 @app.route('/')
 def index():
@@ -33,26 +35,23 @@ def submit():
     name = data.get('name')
     time_ms = data.get('time_ms')
     
-    if not name or not time_ms:
+    if not name or time_ms is None:
         return jsonify({'error': 'Invalid data'}), 400
         
-    conn = sqlite3.connect(DB_FILE)
-    c = conn.cursor()
-    c.execute('INSERT INTO scores (name, time_ms) VALUES (?, ?)', (name, time_ms))
-    conn.commit()
-    conn.close()
+    new_score = Score(name=name, time_ms=time_ms)
+    db.session.add(new_score)
+    db.session.commit()
     
     return jsonify({'success': True}), 200
 
 @app.route('/leaderboard', methods=['GET'])
 def leaderboard():
-    conn = sqlite3.connect(DB_FILE)
-    c = conn.cursor()
-    c.execute('SELECT name, time_ms FROM scores ORDER BY time_ms ASC LIMIT 5')
-    scores = [{'name': row[0], 'time_ms': row[1]} for row in c.fetchall()]
-    conn.close()
-    
+    # Fetch top 5 scores ordered by time_ms ascending (fastest reaction wins)
+    top_scores = Score.query.order_by(Score.time_ms.asc()).limit(5).all()
+    scores = [{'name': score.name, 'time_ms': score.time_ms} for score in top_scores]
     return jsonify(scores), 200
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    # PORT integration for Render setup
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port, debug=False)

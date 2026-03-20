@@ -7,18 +7,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const pbDisplay = document.getElementById('personal-best');
     const switchUserBtn = document.getElementById('switch-user-btn');
     const nameError = document.getElementById('name-error');
-    
+
     // Game Area DOM elements
     const gameArea = document.getElementById('game-area');
     const gameText = document.getElementById('game-text');
     const startBtn = document.getElementById('start-btn');
-    
+
     // Result DOM elements
     const resultDisplay = document.getElementById('result-display');
     const resultTime = document.getElementById('result-time');
     const resultTag = document.getElementById('result-tag');
     const resultMsg = document.getElementById('result-msg');
-    
+
     // Leaderboard DOM element
     const leaderboardList = document.getElementById('leaderboard-list');
 
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Desktop Mouse / Touch device events on Game Area Box
     gameArea.addEventListener('mousedown', handleInteraction);
     gameArea.addEventListener('touchstart', (e) => {
-        e.preventDefault(); // Prevent duplicate mouse events firing
+        e.preventDefault(); // Preventing duplicate mouse events firing
         handleInteraction();
     });
 
@@ -98,17 +98,17 @@ document.addEventListener('DOMContentLoaded', () => {
             modal.classList.remove('hidden');
             return;
         }
-        
+
         gameState = 'waiting';
         startBtn.disabled = true;
         resultDisplay.classList.add('hidden');
-        
+
         gameArea.className = 'game-box ready';
         gameText.textContent = 'Wait for Green...';
 
         // Wait time: random between 2000ms (2s) and 5000ms (5s)
         const delay = Math.floor(Math.random() * 3000) + 2000;
-        
+
         timeoutId = setTimeout(() => {
             if (gameState === 'waiting') {
                 gameState = 'ready';
@@ -123,21 +123,21 @@ document.addEventListener('DOMContentLoaded', () => {
         gameState = 'idle';
         startBtn.disabled = false;
         startBtn.textContent = 'Try Again';
-        
+
         gameArea.className = 'game-box';
         gameText.textContent = 'Click "Start"';
-        
+
         resultDisplay.classList.remove('hidden');
         resultTime.textContent = 'Wait ✋';
-        
+
         resultTag.className = 'tag slow';
         resultTag.textContent = 'Too Soon';
-        
-        // Hinglish Alerts
+
+        // Alerts
         const messages = [
-            "Too soon bro, control 😭", 
-            "Focus kar!", 
-            "Aaram se bhai, aaram se...", 
+            "Too soon bro, control 😭",
+            "Focus kar!",
+            "Aaram se bhai, aaram se...",
             "Jaldi ka kaam shaitan ka!"
         ];
         resultMsg.textContent = messages[Math.floor(Math.random() * messages.length)];
@@ -146,14 +146,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function recordReaction() {
         const endTime = performance.now();
         const reactionTime = Math.round(endTime - startTime);
-        
+
         gameState = 'idle';
         startBtn.disabled = false;
         startBtn.textContent = 'Play Again';
-        
+
         gameArea.className = 'game-box';
         gameText.textContent = 'Click "Start"';
-        
+
         showResult(reactionTime);
         updatePersonalBest(reactionTime);
         submitScore(reactionTime);
@@ -162,9 +162,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function showResult(ms) {
         resultDisplay.classList.remove('hidden');
         resultTime.textContent = `${ms} ms`;
-        
+
         let tagInfo = { class: '', text: '', msg: '' };
-        
+
         if (ms < 180) {
             tagInfo = { class: 'insane', text: 'Insane', msg: 'Hacker hai bhai hacker! 🤯' };
         } else if (ms < 280) {
@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             tagInfo = { class: 'slow', text: 'Slow', msg: 'So gaya tha kya? 😴' };
         }
-        
+
         resultTag.className = `tag ${tagInfo.class}`;
         resultTag.textContent = tagInfo.text;
         resultMsg.textContent = tagInfo.msg;
@@ -207,30 +207,30 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const response = await fetch('/leaderboard');
             const data = await response.json();
-            
+
             leaderboardList.innerHTML = '';
-            
+
             if (data.length === 0) {
                 leaderboardList.innerHTML = '<li><span class="name">No scores yet. Complete a game!</span></li>';
                 return;
             }
-            
+
             data.forEach((entry, index) => {
                 const li = document.createElement('li');
-                
+
                 let medal = index + 1;
                 let rankClass = '';
                 let crownIcon = '';
-                
+
                 if (index === 0) {
                     medal = '1';
                     rankClass = 'rank-1';
                     crownIcon = '👑 ';
                 } else if (index === 1) medal = '2';
                 else if (index === 2) medal = '3';
-                
+
                 if (rankClass) li.className = rankClass;
-                
+
                 li.innerHTML = `
                     <span class="rank">${medal}</span>
                     <span class="name">${crownIcon}${escapeHTML(entry.name)}</span>
