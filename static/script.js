@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const saveNameBtn = document.getElementById('save-name-btn');
     const displayName = document.getElementById('display-name');
     const pbDisplay = document.getElementById('personal-best');
+    const switchUserBtn = document.getElementById('switch-user-btn');
     
     // Game Area DOM elements
     const gameArea = document.getElementById('game-area');
@@ -54,6 +55,14 @@ document.addEventListener('DOMContentLoaded', () => {
     nameInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') saveNameBtn.click();
     });
+
+    if (switchUserBtn) {
+        switchUserBtn.addEventListener('click', () => {
+            localStorage.removeItem('reaction_name');
+            localStorage.removeItem('reaction_pb');
+            location.reload();
+        });
+    }
 
     // Game start events
     startBtn.addEventListener('click', startGame);

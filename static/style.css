@@ -72,18 +72,18 @@ header {
     display: inline-block;
     transform: skewX(-15deg);
     text-shadow: 0 0 15px var(--neon-green-glow), 0 0 30px var(--neon-green-glow);
-    animation: flicker 3s infinite alternate;
+    animation: glowPulse 3s ease-in-out infinite alternate;
     margin-left: 2px;
 }
 
-@keyframes flicker {
-    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
-        opacity: 1;
-        text-shadow: 0 0 15px var(--neon-green-glow), 0 0 30px var(--neon-green-glow);
-    }
-    20%, 24%, 55% {
+@keyframes glowPulse {
+    0% {
         opacity: 0.8;
         text-shadow: 0 0 5px var(--neon-green-glow);
+    }
+    100% {
+        opacity: 1;
+        text-shadow: 0 0 15px var(--neon-green-glow), 0 0 30px var(--neon-green-glow);
     }
 }
 
@@ -94,17 +94,37 @@ header {
     gap: 1rem;
     font-size: 1.1rem;
     color: var(--text-main);
+    flex-wrap: wrap; /* Helps on mobile layout for switch user link */
 }
 
 .badge {
     background: var(--glass-bg);
-    padding: 0.4rem 1rem;
+    padding: 4px 12px;
     border-radius: 20px;
     border: 1px solid var(--neon-green);
     color: var(--neon-green);
     font-size: 0.95rem;
     font-weight: 700;
     box-shadow: 0 0 10px var(--neon-green-glow);
+}
+
+.switch-user {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-left: 0.5rem;
+}
+
+.switch-user:hover {
+    color: var(--text-main);
 }
 
 /* Glassmorphism Containers */
@@ -230,7 +250,7 @@ header {
 #result-time {
     font-size: 4rem;
     color: var(--neon-green);
-    text-shadow: 0 0 20px var(--neon-green-glow);
+    text-shadow: 0 0 10px var(--neon-green-glow); /* Sharper text shadow */
     font-weight: 700;
 }
 
@@ -348,7 +368,7 @@ header {
 }
 
 #leaderboard-list li.rank-1 {
-    border-color: var(--neon-green);
+    border: 1px solid rgba(0, 255, 156, 0.4); /* Subtly neon solid */
     box-shadow: 0 0 15px var(--neon-green-glow);
     background: rgba(0, 255, 156, 0.05);
 }
