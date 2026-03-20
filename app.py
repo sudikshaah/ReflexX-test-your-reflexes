@@ -52,6 +52,11 @@ def leaderboard():
     return jsonify(scores), 200
 
 if __name__ == '__main__':
-    # PORT integration for Render setup
+    # Dual-compatible Setup: Local vs Render
+    is_production = os.environ.get('RENDER') or os.environ.get('FLASK_ENV') == 'production'
+    
     port = int(os.environ.get('PORT', 5000))
-    app.run(host='0.0.0.0', port=port, debug=False)
+    host = '0.0.0.0' if is_production else '127.0.0.1'
+    debug = not is_production
+    
+    app.run(host=host, port=port, debug=debug)
