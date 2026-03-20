@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const displayName = document.getElementById('display-name');
     const pbDisplay = document.getElementById('personal-best');
     const switchUserBtn = document.getElementById('switch-user-btn');
+    const nameError = document.getElementById('name-error');
     
     // Game Area DOM elements
     const gameArea = document.getElementById('game-area');
@@ -25,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let gameState = 'idle'; // idle | waiting | ready
     let timeoutId = null;
     let startTime = 0;
-    let playerName = localStorage.getItem('reaction_name');
+    let playerName = localStorage.getItem('reflexxName');
     let personalBest = localStorage.getItem('reaction_pb');
 
     // Initialization
@@ -45,10 +46,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const name = nameInput.value.trim();
         if (name) {
             playerName = name;
-            localStorage.setItem('reaction_name', name);
+            localStorage.setItem('reflexxName', name);
             displayName.textContent = name;
             modal.classList.add('hidden');
+            if (nameError) nameError.classList.add('hidden');
+            nameInput.classList.remove('shake');
             fetchLeaderboard();
+        } else {
+            if (nameError) nameError.classList.remove('hidden');
+            nameInput.classList.remove('shake');
+            void nameInput.offsetWidth; // trigger reflow
+            nameInput.classList.add('shake');
         }
     });
 
@@ -58,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (switchUserBtn) {
         switchUserBtn.addEventListener('click', () => {
-            localStorage.removeItem('reaction_name');
+            localStorage.removeItem('reflexxName');
             localStorage.removeItem('reaction_pb');
             location.reload();
         });

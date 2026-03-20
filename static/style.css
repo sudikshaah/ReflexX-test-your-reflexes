@@ -99,9 +99,9 @@ header {
 
 .badge {
     background: var(--glass-bg);
-    padding: 4px 12px;
+    padding: 4px 14px;
     border-radius: 20px;
-    border: 1px solid var(--neon-green);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     color: var(--neon-green);
     font-size: 0.95rem;
     font-weight: 700;
@@ -266,10 +266,10 @@ header {
     font-size: 0.85rem;
 }
 
-.tag.insane { color: #b5179e; border: 1px solid #b5179e; box-shadow: 0 0 15px rgba(181, 23, 158, 0.3); }
-.tag.fast { color: var(--neon-green); border: 1px solid var(--neon-green); box-shadow: 0 0 15px var(--neon-green-glow); }
+.tag.insane { color: #b5179e; border: 1px solid #b5179e; box-shadow: 0 0 8px rgba(181, 23, 158, 0.4); }
+.tag.fast { color: var(--neon-green); border: 1px solid var(--neon-green); box-shadow: 0 0 8px var(--neon-green-glow); }
 .tag.average { color: #fca311; border: 1px solid #fca311; }
-.tag.slow { color: var(--red-alert); border: 1px solid var(--red-alert); box-shadow: 0 0 15px var(--red-alert-glow); }
+.tag.slow { color: var(--red-alert); border: 1px solid var(--red-alert); box-shadow: 0 0 8px var(--red-alert-glow); }
 
 .msg {
     color: var(--text-muted);
@@ -331,6 +331,30 @@ header {
 .modal-content input:focus {
     border-color: var(--neon-green);
     box-shadow: 0 0 15px var(--neon-green-glow);
+}
+
+.error-msg {
+    color: var(--red-alert);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-shadow: 0 0 8px var(--red-alert-glow);
+    margin-top: -0.5rem;
+    transition: opacity 0.3s;
+}
+
+.error-msg.hidden {
+    display: none;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.4s ease-in-out;
+    border-color: var(--red-alert) !important;
 }
 
 /* Leaderboard */
