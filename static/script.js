@@ -202,14 +202,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 const li = document.createElement('li');
                 
                 let medal = index + 1;
-                if (index === 0) medal = '🥇';
-                else if (index === 1) medal = '🥈';
-                else if (index === 2) medal = '🥉';
+                let rankClass = '';
+                let crownIcon = '';
+                
+                if (index === 0) {
+                    medal = '1';
+                    rankClass = 'rank-1';
+                    crownIcon = '👑 ';
+                } else if (index === 1) medal = '2';
+                else if (index === 2) medal = '3';
+                
+                if (rankClass) li.className = rankClass;
                 
                 li.innerHTML = `
                     <span class="rank">${medal}</span>
-                    <span class="name">${escapeHTML(entry.name)}</span>
-                    <span class="score">${entry.time_ms} ms</span>
+                    <span class="name">${crownIcon}${escapeHTML(entry.name)}</span>
+                    <span class="score mono">${entry.time_ms} ms</span>
                 `;
                 leaderboardList.appendChild(li);
             });

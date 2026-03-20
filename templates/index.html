@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reaction Speed Game</title>
-    <!-- Modern Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <title>ReflexX - Reaction Speed Game</title>
+    <!-- Professional & Futuristic Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -21,10 +21,12 @@
     <!-- Main App Container -->
     <div class="container">
         <header>
-            <h1>Reaction <span class="accent">Speed</span></h1>
+            <div class="logo">
+                <span class="logo-text">Reflex</span><span class="logo-x">X</span>
+            </div>
             <div class="user-info">
                 <span id="display-name">Guest</span>
-                <span class="badge">PB: <span id="personal-best">--</span> ms</span>
+                <span class="badge">PB: <span id="personal-best" class="mono">--</span> ms</span>
             </div>
         </header>
 
@@ -41,7 +43,7 @@
 
             <!-- Result Area -->
             <div id="result-display" class="hidden">
-                <h2 id="result-time">0 ms</h2>
+                <h2 id="result-time" class="mono">0 ms</h2>
                 <div id="result-tag" class="tag"></div>
                 <p id="result-msg" class="msg"></p>
             </div>
